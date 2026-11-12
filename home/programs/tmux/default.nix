@@ -93,6 +93,8 @@ in
         #-----------------------------------------------------------
         set -g message-style 'bg=default,fg=yellow,bold'
         set -g status-style  'bg=default'
+        set -g popup-style   'bg=default'
+        set -g popup-border-style 'bg=default'
         set -g status-interval 10
         set -g status-position bottom
         set -g status-justify left
