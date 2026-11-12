@@ -35,6 +35,9 @@ in
             IdentityFile = [ "${home}/.ssh/id_github" ];
           };
         }
+        {
+          "sparrow.local".AddressFamily = "inet";
+        }
       ];
     };
   };
