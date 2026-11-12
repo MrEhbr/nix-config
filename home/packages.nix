@@ -51,7 +51,7 @@ let
 
     dev = [
       act # Github Actions local runner
-      # sqlit-tui
+      sqlit-tui
       sccache # Compilation cache
 
       # Node.js development tools
@@ -78,6 +78,7 @@ let
 
     tools = [
       tailscale
+      awscli2
 
       # logs
       tailspin
@@ -90,7 +91,7 @@ let
 
       # Data
       csvlens
-      tabiew
+      # tabiew
 
       # Productivity
       timewarrior
