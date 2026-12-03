@@ -1,4 +1,9 @@
-{ user, constants, ... }:
+{
+  inputs,
+  user,
+  constants,
+  ...
+}:
 
 {
   home-manager = {
@@ -8,6 +13,7 @@
     users.${user} = import ../../home/darwin;
     sharedModules = [
       { targets.darwin.linkApps.enable = false; }
+      inputs.rex.homeManagerModules.default
     ];
   };
 }

@@ -29,5 +29,6 @@
     backupFileExtension = "backup";
     extraSpecialArgs = { inherit user constants; };
     users.${user} = import ../../home/linux;
+    sharedModules = [ inputs.rex.homeManagerModules.default ];
   };
 }

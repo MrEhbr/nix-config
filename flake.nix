@@ -47,6 +47,10 @@
       flake = false;
     };
     ai-memory.url = "github:akitaonrails/ai-memory/v3.2.1";
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     { self, nixpkgs, ... }@inputs:

@@ -23,6 +23,7 @@
     ./programs/zk.nix
     ./programs/lazygit.nix
     ./programs/ghostty.nix
+    ./programs/rex.nix
     ./programs/revdiff.nix
     ./programs/aerospace.nix
     ./programs/ai-memory.nix
