@@ -27,7 +27,7 @@
     ssh.enable = true;
     sesh.enable = true;
     lazygit.enable = true;
-    tmux.enable = true;
+    tmux.enable = false;
     k9s.enable = true;
     colima.enable = true;
     zk.enable = true;
