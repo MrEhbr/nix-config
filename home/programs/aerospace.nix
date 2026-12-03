@@ -67,6 +67,7 @@ let
     "com.jetbrains.datagrip" = "Dev";
     "com.outerbase.studio" = "Dev";
     "com.mitchellh.ghostty" = "Term";
+    "com.superlogical.rex" = "Term";
     "com.apple.Music" = "Music";
     "com.apple.podcasts" = "Music";
     "md.obsidian" = "Notes";
