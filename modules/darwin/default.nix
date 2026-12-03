@@ -14,6 +14,7 @@
     ./system-defaults.nix
     ./dock
     ./homebrew.nix
+    ./launchd-path.nix
     ../common
     inputs.agenix.darwinModules.default
   ];
