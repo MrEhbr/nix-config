@@ -22,6 +22,7 @@ in
 
         post-remove = {
           direnv-cache = "rm -rf ${direnvLayouts}/$(printf %s {{ worktree_path }} | shasum | cut -d ' ' -f 1)";
+          rex-tab = "rex do worktree_close path={{ worktree_path }} >/dev/null 2>&1 || true";
         };
 
         aliases = {
