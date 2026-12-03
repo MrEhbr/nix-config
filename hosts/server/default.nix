@@ -74,6 +74,7 @@ in
       ];
       shell = pkgs.fish;
       openssh.authorizedKeys.keys = keys;
+      linger = true;
     };
 
     root = {
