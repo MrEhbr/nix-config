@@ -41,7 +41,6 @@ in
       certs."${domain}" = {
         extraDomainNames = [ "*.${domain}" ];
         dnsProvider = "cloudflare";
-        dnsPropagationCheck = true;
         environmentFile = config.age.secrets.acme.path;
         webroot = null;
         reloadServices = [ "nginx" ];
