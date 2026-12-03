@@ -82,6 +82,10 @@ in
           tmux-window = "${lib.getExe worktreeClose} {{ worktree_path }}";
         };
 
+        aliases = {
+          sync = "git fetch && wt step rebase {{ remote }}/{{ default_branch }}";
+        };
+
         step = {
           copy-ignored = {
             exclude = [
