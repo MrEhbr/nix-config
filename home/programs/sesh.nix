@@ -77,6 +77,10 @@ in
         };
         session = [
           {
+            name = "base";
+            path = "~";
+          }
+          {
             name = "config/sesh";
             icon = "";
             path = "~/.config/sesh";
