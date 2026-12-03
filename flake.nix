@@ -124,10 +124,6 @@
           host = "ehbr";
           user = "ehbr";
         };
-        work = lib.mkDarwin {
-          host = "work";
-          user = "aleksey.burmistrov";
-        };
       };
 
       nixosConfigurations = {
