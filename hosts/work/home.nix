@@ -18,6 +18,7 @@
     atuin.enable = true;
     eza.enable = true;
     direnv.enable = true;
+    worktrunk.enable = true;
     bat.enable = true;
     btop.enable = true;
     fzf.enable = true;

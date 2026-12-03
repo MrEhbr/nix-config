@@ -137,7 +137,6 @@ in
 
         # Rename window
         bind r command-prompt "rename-window %%"
-        bind w list-windows
 
         # Split panes with current directory
         bind - split-window -v -c "#{pane_current_path}"

@@ -9,6 +9,7 @@
     ./programs/atuin.nix
     ./programs/eza.nix
     ./programs/direnv.nix
+    ./programs/worktrunk.nix
     ./programs/bat.nix
     ./programs/btop.nix
     ./programs/git.nix
