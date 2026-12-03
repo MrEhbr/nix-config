@@ -58,10 +58,19 @@ in
           "zoxide"
         ];
         dir_length = 2;
-        blacklist = [
-          "floating_pane_*"
-          "revdiff_*"
-        ];
+        tui = {
+          prompt = "⚡ ";
+          pointer = "❯";
+          placeholder = "Search sessions…";
+          show_icons = true;
+          preview = true;
+          preview_border = "thick";
+          group_separator = true;
+        };
+        icons = {
+          tmux.color = "bright-green";
+          config.color = "bright-yellow";
+        };
         import = [ localToml ];
         default_session = {
           preview_command = "sesh-preview {}";
@@ -69,6 +78,7 @@ in
         session = [
           {
             name = "config/sesh";
+            icon = "";
             path = "~/.config/sesh";
             startup_command = "nvim local.toml";
             preview_command = "bat --color=always ${localToml}";
