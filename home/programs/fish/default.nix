@@ -9,8 +9,6 @@ let
   atuinInit = lib.optionalString config.programs.atuin.enable "${lib.getExe config.programs.atuin.package} init fish | sed 's/-k up/up/' | source";
 in
 {
-  imports = [ ./functions.nix ];
-
   options.my.programs.fish.enable = lib.mkEnableOption "fish";
 
   config = lib.mkIf config.my.programs.fish.enable {
@@ -28,7 +26,6 @@ in
         groot = "cd (git rev-parse --show-cdup)";
         rg = "rg -p --glob '!node_modules/*' --color=auto";
         shell = "nix-shell -p";
-        exit = "exit_fn";
         claude = "claude --mcp-config $HOME/.claude/.mcp.json";
         btop = "btop --preset 1";
       };
@@ -52,16 +49,6 @@ in
         fish_add_path -g $HOME/.local/bin
         fish_add_path -g $HOME/.opencode/bin
 
-        if test -n "$TMUX_POPUP"; and not set -q TMUX_POPUP_OWNER
-          set -gx TMUX_POPUP_OWNER $fish_pid
-        end
-
-        if type -q tmux; and not set -q TMUX; and not set -q NOTMUX
-          if not set -q SSH_CONNECTION
-            tmux new-session -d -s base -c $HOME 2>/dev/null
-            exec tmux attach-session -t base
-          end
-        end
         ${pkgs.any-nix-shell}/bin/any-nix-shell fish | source
         ${atuinInit}
 
