@@ -59,7 +59,7 @@ in
 
         if type -q tmux; and not set -q TMUX; and not set -q NOTMUX
           if not set -q SSH_CONNECTION
-            tmux new-session -d -s base 2>/dev/null
+            tmux new-session -d -s base -c $HOME 2>/dev/null
             exec tmux attach-session -t base
           end
         end
