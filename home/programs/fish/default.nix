@@ -30,6 +30,17 @@ in
         btop = "btop --preset 1";
       };
 
+      # Terminal title: the directory name when idle, "directory command" while a command runs.
+      functions.fish_title = ''
+        set -l dir (path basename -- $PWD)
+        test "$PWD" = "$HOME"; and set dir '~'
+        if set -q argv[1]
+            echo -- $dir (string split -f1 ' ' -- $argv[1])
+        else
+            echo -- $dir
+        end
+      '';
+
       shellInit = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin ''
         source /nix/var/nix/profiles/default/etc/profile.d/nix.fish
         source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
