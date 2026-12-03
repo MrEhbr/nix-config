@@ -66,7 +66,6 @@ let
     "com.todesktop.230313mzl4w4u92" = "Dev";
     "com.jetbrains.datagrip" = "Dev";
     "com.outerbase.studio" = "Dev";
-    "com.mobbtech.Wheels" = "Dev";
     "com.mitchellh.ghostty" = "Term";
     "com.apple.Music" = "Music";
     "com.apple.podcasts" = "Music";

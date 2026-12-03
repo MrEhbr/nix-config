@@ -6,7 +6,6 @@
   my = {
     secrets = {
       github.enable = true;
-      work.enable = true;
       anthropic.enable = true;
     };
 
