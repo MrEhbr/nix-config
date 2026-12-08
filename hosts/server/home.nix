@@ -19,7 +19,7 @@
     git.enable = true;
     gh.enable = true;
     ssh.enable = true;
-    sesh.enable = true;
+    resh.enable = true;
     lazygit.enable = true;
     rex.enable = true;
   };

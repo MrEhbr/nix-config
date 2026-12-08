@@ -16,7 +16,7 @@
     ./programs/gh.nix
     ./programs/ssh.nix
     ./programs/tmux
-    ./programs/sesh.nix
+    ./programs/resh.nix
     ./programs/fzf.nix
     ./programs/colima.nix
     ./programs/k9s.nix

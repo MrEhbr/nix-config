@@ -25,7 +25,7 @@
     git.enable = true;
     gh.enable = true;
     ssh.enable = true;
-    sesh.enable = true;
+    resh.enable = true;
     lazygit.enable = true;
     tmux.enable = false;
     k9s.enable = true;
