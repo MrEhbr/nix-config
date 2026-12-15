@@ -41,10 +41,6 @@ in
         end
       '';
 
-      shellInit = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin ''
-        source /nix/var/nix/profiles/default/etc/profile.d/nix.fish
-        source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.fish
-      '';
       interactiveShellInit = ''
         set fish_greeting
         set -gx HISTORY_IGNORE "(^(ls|ll|la|l|cd|z|pwd|clear|c|exit|history|reset|top|htop|btop)(\s.*)?\$)"
