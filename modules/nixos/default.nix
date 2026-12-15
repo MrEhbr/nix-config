@@ -13,14 +13,15 @@
     inputs.agenix.nixosModules.default
   ];
 
-  nix = {
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 14d";
-    };
+  nix.optimise.automatic = true;
 
-    optimise.automatic = true;
+  programs.nh = {
+    enable = true;
+    clean = {
+      enable = true;
+      dates = "weekly";
+      extraArgs = "--keep 5 --keep-since 14d";
+    };
   };
 
   home-manager = {

@@ -41,17 +41,23 @@
 
     };
 
-    gc = {
-      automatic = true;
-      interval = {
-        Weekday = 0;
-        Hour = 2;
-        Minute = 0;
-      };
-      options = "--delete-older-than 30d";
-    };
-
     optimise.automatic = true;
+  };
+
+  programs.nh = {
+    enable = true;
+    flake = "/Users/${user}/Projects/nix/nix-config";
+    clean = {
+      enable = true;
+      interval = [
+        {
+          Weekday = 0;
+          Hour = 2;
+          Minute = 0;
+        }
+      ];
+      extraArgs = "--keep 5 --keep-since 30d";
+    };
   };
 
   environment.variables.SHELL = "${pkgs.fish}/bin/fish";

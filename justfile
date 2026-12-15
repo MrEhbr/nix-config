@@ -4,22 +4,22 @@ default:
 # Build HOST without activating it
 [macos]
 build host:
-    darwin-rebuild build --flake .#{{ host }}
+    nh darwin build . --hostname {{ host }}
 
 # Build HOST without activating it
 [linux]
 build host:
-    nixos-rebuild build --flake .#{{ host }}
+    nh os build . --hostname {{ host }}
 
 # Build and activate HOST
 [macos]
 switch host:
-    sudo darwin-rebuild switch --flake .#{{ host }}
+    nh darwin switch . --hostname {{ host }}
 
 # Build and activate HOST
 [linux]
 switch host:
-    sudo nixos-rebuild switch --flake .#{{ host }}
+    nh os switch . --hostname {{ host }}
 
 # Activate the previous generation
 [macos]
@@ -29,7 +29,7 @@ rollback:
 # Activate the previous generation
 [linux]
 rollback:
-    sudo nixos-rebuild switch --rollback
+    nh os rollback
 
 # List system generations
 [macos]
@@ -39,7 +39,7 @@ generations:
 # List system generations
 [linux]
 generations:
-    nixos-rebuild list-generations
+    nh os info
 
 # Update all flake inputs, or only INPUT
 update input="":
