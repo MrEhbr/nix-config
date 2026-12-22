@@ -66,7 +66,6 @@ let
     "com.todesktop.230313mzl4w4u92" = "Dev";
     "com.jetbrains.datagrip" = "Dev";
     "com.outerbase.studio" = "Dev";
-    "com.mitchellh.ghostty" = "Term";
     "com.superlogical.rex" = "Term";
     "com.apple.Music" = "Music";
     "com.apple.podcasts" = "Music";
@@ -168,14 +167,6 @@ in
         # First matching rule wins: specific rules, then per-app rules, then the catch-all.
         on-window-detected = [
           (rule { app-name-regex-substring = "Google Meet"; } (moveTo "Chat"))
-          (rule {
-            app-id = "com.mitchellh.ghostty";
-            window-title-regex-substring = "Software Update";
-          } float)
-          (rule {
-            app-id = "com.mitchellh.ghostty";
-            window-title-regex-substring = "Updating Ghostty";
-          } float)
           (rule { app-id = "com.cisco.secureclient.gui"; } (float ++ moveTo "Other"))
         ]
         ++ map (app: rule { app-id = app; } float) floatingApps
