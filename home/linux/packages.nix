@@ -1,13 +1,19 @@
-{ pkgs }:
+{
+  lib,
+  pkgs,
+  toolchain ? true,
+}:
 
 with pkgs;
-[
-  # App and package management
+lib.optionals toolchain [
   gnumake
   libgcc
   glibc
   gcc
   cmake
+]
+++ [
+  # App and package management
   home-manager
 
   # Media and design tools
