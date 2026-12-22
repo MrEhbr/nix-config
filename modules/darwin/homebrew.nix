@@ -59,6 +59,7 @@ in
         "container"
         "bruno"
         "slack"
+        "tailscale-app"
         "telegram"
         "zoom"
         "appcleaner"
