@@ -79,4 +79,26 @@ in
         ../hosts/${host}
       ];
     };
+
+  # Home Manager on its own, for Linux machines that don't run NixOS.
+  mkHome =
+    {
+      host,
+      user,
+      system ? "x86_64-linux",
+    }:
+    home-manager.lib.homeManagerConfiguration {
+      pkgs = import nixpkgs {
+        inherit system;
+        overlays = [ overlay ];
+        config.allowUnfree = true;
+      };
+      extraSpecialArgs = { inherit user constants; };
+      modules = [
+        inputs.rex.homeManagerModules.default
+        { targets.genericLinux.enable = true; }
+        ../home/linux
+        ../hosts/${host}/home.nix
+      ];
+    };
 }

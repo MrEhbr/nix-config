@@ -21,6 +21,14 @@ switch host:
 switch host:
     nh os switch . --hostname {{ host }}
 
+# Build the standalone Home Manager config for HOST
+home-build host:
+    nh home build . --configuration {{ host }}
+
+# Build and activate the standalone Home Manager config for HOST
+home-switch host:
+    nh home switch . --configuration {{ host }} --backup-extension backup
+
 # Activate the previous generation
 [macos]
 rollback:

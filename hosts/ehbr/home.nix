@@ -31,7 +31,6 @@
     k9s.enable = true;
     colima.enable = true;
     zk.enable = true;
-    ghostty.enable = true;
     rex.enable = true;
     revdiff.enable = true;
     aerospace.enable = true;

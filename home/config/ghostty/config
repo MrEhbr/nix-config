@@ -2,17 +2,14 @@
 shell-integration = fish
 
 # Theme & Appearance
-theme = "Kanagawa Wave"
 bold-is-bright = false
-window-colorspace = display-p3
-custom-shader = "shaders/cursor_warp.glsl"
 
 # Font
 font-family = "JetBrains Mono SemiBold"
 font-family-bold = "JetBrains Mono ExtraBold"
 font-family-italic = "JetBrains Mono SemiBold Italic"
 font-family-bold-italic = "JetBrains Mono ExtraBold Italic"
-font-size = 16
+font-size = 14
 font-thicken = true
 adjust-cell-height = 15%
 adjust-cell-width = -4%
@@ -27,6 +24,29 @@ mouse-hide-while-typing = true
 clipboard-read = allow
 clipboard-write = allow
 copy-on-select = true
+keybind = super+c=copy_to_clipboard:mixed
+keybind = super+v=paste_from_clipboard
+
+# tmux-like split workflow (Ctrl+A is the leader)
+keybind = ctrl+a>minus=new_split:down
+keybind = ctrl+a>backslash=new_split:right
+keybind = alt+h=goto_split:left
+keybind = alt+j=goto_split:down
+keybind = alt+k=goto_split:up
+keybind = alt+l=goto_split:right
+keybind = ctrl+a>shift+h=resize_split:left,10
+keybind = ctrl+a>shift+j=resize_split:down,10
+keybind = ctrl+a>shift+k=resize_split:up,10
+keybind = ctrl+a>shift+l=resize_split:right,10
+keybind = ctrl+a>equal=equalize_splits
+keybind = alt+z=toggle_split_zoom
+
+# Ghostty tabs stand in for tmux windows
+keybind = ctrl+a>c=new_tab
+keybind = ctrl+a>n=next_tab
+keybind = ctrl+a>p=previous_tab
+keybind = shift+arrow_left=previous_tab
+keybind = shift+arrow_right=next_tab
 
 # Window
 window-padding-balance = true
@@ -34,7 +54,5 @@ window-save-state = always
 resize-overlay = never
 confirm-close-surface = false
 
-# macOS
-macos-non-native-fullscreen = true
-macos-titlebar-style = "hidden"
-macos-option-as-alt = left
+# Noctalia generates this theme from the wallpaper.
+theme = noctalia

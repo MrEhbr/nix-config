@@ -112,9 +112,13 @@
           nixosHosts = nixpkgs.lib.filterAttrs (
             _: c: c.pkgs.stdenv.hostPlatform.system == system
           ) self.nixosConfigurations;
+          homeHosts = nixpkgs.lib.filterAttrs (
+            _: c: c.pkgs.stdenv.hostPlatform.system == system
+          ) self.homeConfigurations;
         in
         nixpkgs.lib.mapAttrs (_: c: c.system) darwinHosts
-        // nixpkgs.lib.mapAttrs (_: c: c.config.system.build.toplevel) nixosHosts;
+        // nixpkgs.lib.mapAttrs (_: c: c.config.system.build.toplevel) nixosHosts
+        // nixpkgs.lib.mapAttrs (_: c: c.activationPackage) homeHosts;
     in
     {
       overlays.default = lib.overlay;
@@ -133,6 +137,13 @@
       nixosConfigurations = {
         server = lib.mkNixos {
           host = "server";
+          user = "ehbr";
+        };
+      };
+
+      homeConfigurations = {
+        sparrow = lib.mkHome {
+          host = "sparrow";
           user = "ehbr";
         };
       };
