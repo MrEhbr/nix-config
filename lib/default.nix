@@ -96,7 +96,12 @@ in
       extraSpecialArgs = { inherit user constants; };
       modules = [
         inputs.rex.homeManagerModules.default
-        { targets.genericLinux.enable = true; }
+        {
+          targets.genericLinux = {
+            enable = true;
+            gpu.enable = false;
+          };
+        }
         ../home/linux
         ../hosts/${host}/home.nix
       ];
