@@ -40,6 +40,8 @@ in
     };
   };
 
+  programs.git.settings.url."git@github.com:".insteadOf = "https://github.com/";
+
   home.sessionVariables = {
     GOPATH = lib.mkForce goPath;
     GOBIN = lib.mkForce "${goPath}/bin";
