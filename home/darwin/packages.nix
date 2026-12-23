@@ -3,6 +3,7 @@
 with pkgs;
 [
   # system integration
+  coreutils
   darwin.libiconv
   darwin.trash
   dockutil

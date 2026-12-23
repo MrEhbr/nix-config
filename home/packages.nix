@@ -11,7 +11,6 @@ let
     cli = [
       procs
       jless # pager for JSON (or YAML) data
-      coreutils
       wget
       xh
       unzip
